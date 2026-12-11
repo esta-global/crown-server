@@ -8,10 +8,19 @@ const { google } = require("googleapis");
 const categoryModel = require("../database/models/categoryModel");
 const subCategoryModel = require("../database/models/subCategoryModel");
 
+// subCategories is optional: drop empty values ("", null) so Mongoose can cast the rest
+const normalizeSubCategories = (data) => {
+  if (!data || !("subCategories" in data)) return;
+  const list = Array.isArray(data.subCategories) ? data.subCategories : [];
+  data.subCategories = list.filter(Boolean);
+};
+
 // create
 module.exports.create = async (serviceData) => {
   const response = _.cloneDeep(serviceResponse);
   try {
+    normalizeSubCategories(serviceData);
+
     // Check if the product slug already exists
     const isSlugExist = await productModel.findOne({ slug: serviceData.slug });
 
@@ -360,6 +369,7 @@ module.exports.update = async (serviceData) => {
   const response = _.cloneDeep(serviceResponse);
   try {
     const { id, body } = serviceData;
+    normalizeSubCategories(body);
 
     if (body.sizes) {
       let sizeFinishes = await sizeFinishModel.find(

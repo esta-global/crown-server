@@ -11,8 +11,9 @@ module.exports.create = Joi.object({
     .required()
     .label("Categories"),
   subCategories: Joi.array()
-    .items(Joi.string())
-    .allow(null)
+    .items(Joi.string().allow("", null))
+    .allow(null, "")
+    .optional()
     .label("Sub Categories"),
   decorSeries: Joi.string().required().label("Decor Series"),
 
@@ -91,8 +92,9 @@ module.exports.update = Joi.object({
     .required()
     .label("Categories"),
   subCategories: Joi.array()
-    .items(Joi.string())
-    .allow(null)
+    .items(Joi.string().allow("", null))
+    .allow(null, "")
+    .optional()
     .label("Sub Categories"),
   decorSeries: Joi.string().required().label("Decor Series"),
   sizes: Joi.array().items(Joi.string().required()).required().label("Sizes"),
